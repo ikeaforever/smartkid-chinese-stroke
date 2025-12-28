@@ -1,0 +1,114 @@
+<!--pages/stroke/stroke.wxml-->
+<view class="container">
+  <!-- 头部信息 -->
+  <view class="header">
+    <view class="char-display">
+      <text class="current-char">{{chars[currentCharIndex] || ''}}</text>
+      <text class="char-progress">第 {{currentCharIndex + 1}} 个字符，共 {{totalChars}} 个</text>
+    </view>
+  </view>
+
+  <!-- 笔画展示区域 -->
+  <view class="stroke-display">
+    <view class="canvas-container">
+      <!-- 背景字符 -->
+      <text class="background-char">{{chars[currentCharIndex] || ''}}</text>
+      
+      <!-- 已绘制的笔画 -->
+      <view class="strokes-container">
+        <text 
+          class="stroke-item completed" 
+          wx:for="{{strokes}}" 
+          wx:for-index="index"
+          wx:key="index"
+          wx:if="{{index <= currentStrokeIndex}}"
+        >{{item}}</text>
+      </view>
+
+      <!-- 当前笔画 -->
+      <text 
+        class="stroke-item current" 
+        wx:if="{{currentStrokeIndex < strokes.length}}"
+      >{{strokes[currentStrokeIndex]}}</text>
+
+      <!-- 待绘制的笔画 -->
+      <view class="pending-strokes">
+        <text 
+          class="stroke-item pending" 
+          wx:for="{{strokes}}" 
+          wx:for-index="index"
+          wx:key="index"
+          wx:if="{{index > currentStrokeIndex}}"
+        >{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 笔画信息 -->
+  <view class="stroke-info">
+    <view class="info-row">
+      <text class="info-label">当前笔画：</text>
+      <text class="info-value">{{currentStrokeIndex + 1}} / {{strokeCount}}</text>
+    </view>
+    <view class="info-row" wx:if="{{strokes.length > 0}}">
+      <text class="info-label">笔画详情：</text>
+      <text class="info-value">{{strokes[currentStrokeIndex] || ''}}</text>
+    </view>
+  </view>
+
+  <!-- 控制按钮区域 -->
+  <view class="controls">
+    <!-- 播放控制 -->
+    <view class="control-row">
+      <button 
+        class="control-btn play-btn {{isPlaying ? 'playing' : ''}}" 
+        bindtap="togglePlay"
+      >
+        {{isPlaying ? '暂停' : '播放'}}
+      </button>
+      
+      <button class="control-btn" bindtap="resetStrokes">重置</button>
+      
+      <button class="control-btn" bindtap="goBack">返回</button>
+    </view>
+
+    <!-- 手动控制 -->
+    <view class="control-row">
+      <button class="control-btn" bindtap="prevStroke">上一笔</button>
+      <button class="control-btn" bindtap="nextStroke">下一笔</button>
+    </view>
+
+    <!-- 速度控制 -->
+    <view class="speed-control">
+      <text class="speed-label">播放速度：</text>
+      <button 
+        class="speed-btn {{playSpeed == 2000 ? 'active' : ''}}" 
+        bindtap="changeSpeed" 
+        data-speed="2000"
+      >慢</button>
+      <button 
+        class="speed-btn {{playSpeed == 1000 ? 'active' : ''}}" 
+        bindtap="changeSpeed" 
+        data-speed="1000"
+      >中</button>
+      <button 
+        class="speed-btn {{playSpeed == 500 ? 'active' : ''}}" 
+        bindtap="changeSpeed" 
+        data-speed="500"
+      >快</button>
+    </view>
+  </view>
+
+  <!-- 字符列表 -->
+  <view class="char-list" wx:if="{{chars.length > 1}}">
+    <text class="list-label">字符列表：</text>
+    <view class="list-items">
+      <text 
+        class="list-item {{index == currentCharIndex ? 'current' : ''}}" 
+        wx:for="{{chars}}" 
+        wx:for-index="index"
+        wx:key="index"
+      >{{item}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,48 @@
+# 微信小程序相关文件
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 微信开发者工具生成的文件
+.miniprogram_npm/
+project.private.config.json
+
+# IDE相关文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# 临时文件
+*.tmp
+*.temp
+*.bak
+
+# 日志文件
+*.log
+
+# 编译输出
+dist/
+build/
+*.tsbuildinfo
+
+# 依赖目录
+node_modules/
+.pnp
+.pnp.js
+
+# 测试
+/coverage/
+/.nyc_output/
+
+# 微信小程序开发相关
+wechat_devtools/
+miniprogram_dev/

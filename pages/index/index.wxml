@@ -1,0 +1,73 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">中文笔画展示</text>
+    <text class="subtitle">输入中文字符，观看笔画顺序</text>
+  </view>
+
+  <view class="input-section">
+    <view class="input-label">输入中文字符：</view>
+    <input 
+      class="input-box" 
+      placeholder="请输入要学习的中文字符" 
+      value="{{inputText}}"
+      bindinput="onInputChange"
+      maxlength="20"
+    />
+  </view>
+
+  <view class="quick-input-section">
+    <view class="section-label">快捷输入：</view>
+    <view class="quick-buttons">
+      <button 
+        class="quick-btn" 
+        bindtap="quickInput" 
+        data-char="人"
+      >人</button>
+      <button 
+        class="quick-btn" 
+        bindtap="quickInput" 
+        data-char="大"
+      >大</button>
+      <button 
+        class="quick-btn" 
+        bindtap="quickInput" 
+        data-char="小"
+      >小</button>
+      <button 
+        class="quick-btn" 
+        bindtap="quickInput" 
+        data-char="上"
+      >上</button>
+      <button 
+        class="quick-btn" 
+        bindtap="quickInput" 
+        data-char="下"
+      >下</button>
+      <button 
+        class="quick-btn" 
+        bindtap="quickInput" 
+        data-char="中"
+      >中</button>
+    </view>
+  </view>
+
+  <view class="char-list-section" wx:if="{{charList.length > 0}}">
+    <view class="section-label">检测到的字符：</view>
+    <view class="char-list">
+      <text class="char-item" wx:for="{{charList}}" wx:key="index">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="button-section">
+    <button 
+      class="primary-btn" 
+      bindtap="viewStrokes"
+      disabled="{{!inputText}}"
+    >查看笔画</button>
+    <button 
+      class="secondary-btn" 
+      bindtap="clearInput"
+    >清空</button>
+  </view>
+</view>
